@@ -1,0 +1,270 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --bg-canvas: #070b11;
+  --bg-surface: #0d141f;
+  --bg-elevated: #141f2f;
+  --bg-inset: #09101a;
+  --bg-hover: #19273b;
+
+  --border-subtle: #1e2f45;
+  --border-strong: #324c6d;
+  --panel-border-width: 1px;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8ea3be;
+
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-ink: #04131f;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-border: rgba(56, 189, 248, 0.42);
+
+  --sev-critical: #ef4444;
+  --sev-critical-bg: rgba(239, 68, 68, 0.16);
+  --sev-critical-text: #fca5a5;
+  --sev-critical-border: rgba(239, 68, 68, 0.5);
+
+  --sev-high: #f97316;
+  --sev-high-bg: rgba(249, 115, 22, 0.16);
+  --sev-high-text: #fdba74;
+  --sev-high-border: rgba(249, 115, 22, 0.5);
+
+  --sev-moderate: #eab308;
+  --sev-moderate-bg: rgba(234, 179, 8, 0.15);
+  --sev-moderate-text: #fde047;
+  --sev-moderate-border: rgba(234, 179, 8, 0.48);
+
+  --sev-safe: #10b981;
+  --sev-safe-bg: rgba(16, 185, 129, 0.15);
+  --sev-safe-text: #6ee7b7;
+  --sev-safe-border: rgba(16, 185, 129, 0.48);
+
+  --grid-line: rgba(56, 189, 248, 0.05);
+  --shadow-panel: 0 8px 24px rgba(2, 6, 14, 0.45);
+}
+
+/* Snow Glare / High-Contrast Outdoor Mode (WCAG AAA legibility in bright snow) */
+[data-theme="glare"] {
+  --bg-canvas: #eef2f6;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e2e8f0;
+  --bg-inset: #f4f7fa;
+  --bg-hover: #dce5f0;
+
+  --border-subtle: #475569;
+  --border-strong: #0f172a;
+  --panel-border-width: 2px;
+
+  --text-primary: #05080f;
+  --text-secondary: #1e293b;
+  --text-muted: #334155;
+
+  --accent: #0369a1;
+  --accent-hover: #075985;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(3, 105, 161, 0.12);
+  --accent-border: #0369a1;
+
+  --sev-critical: #b91c1c;
+  --sev-critical-bg: #fee2e2;
+  --sev-critical-text: #7f1d1d;
+  --sev-critical-border: #b91c1c;
+
+  --sev-high: #c2410c;
+  --sev-high-bg: #ffedd5;
+  --sev-high-text: #7c2d12;
+  --sev-high-border: #c2410c;
+
+  --sev-moderate: #a16207;
+  --sev-moderate-bg: #fef9c3;
+  --sev-moderate-text: #713f12;
+  --sev-moderate-border: #a16207;
+
+  --sev-safe: #047857;
+  --sev-safe-bg: #d1fae5;
+  --sev-safe-text: #064e3b;
+  --sev-safe-border: #047857;
+
+  --grid-line: rgba(15, 23, 42, 0.05);
+  --shadow-panel: 0 4px 12px rgba(15, 23, 42, 0.1);
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono-telemetry {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.fg-canvas-grid {
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.fg-panel {
+  background-color: var(--bg-surface);
+  border: var(--panel-border-width) solid var(--border-subtle);
+  border-radius: 6px;
+  box-shadow: var(--shadow-panel);
+}
+
+.fg-panel-inset {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+}
+
+.fg-btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border: var(--panel-border-width) solid var(--accent);
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+
+.fg-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.fg-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.fg-btn-secondary {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: var(--panel-border-width) solid var(--border-subtle);
+  border-radius: 4px;
+  font-weight: 500;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 100ms ease;
+}
+
+.fg-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.fg-btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.fg-btn-danger {
+  background-color: var(--sev-critical);
+  color: #ffffff;
+  border: var(--panel-border-width) solid var(--sev-critical);
+  border-radius: 4px;
+  font-weight: 600;
+  transition: filter 140ms ease, transform 100ms ease;
+}
+
+.fg-btn-danger:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.fg-btn-danger:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.fg-input {
+  background-color: var(--bg-inset);
+  color: var(--text-primary);
+  border: var(--panel-border-width) solid var(--border-subtle);
+  border-radius: 4px;
+  transition: border-color 140ms ease;
+}
+
+.fg-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.9;
+}
+
+.fg-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* Leaflet map polar dark filter + Snow Glare high-contrast override */
+.leaflet-container {
+  background-color: var(--bg-inset);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  z-index: 10;
+}
+
+:root:not([data-theme="glare"]) .fg-map-dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(192deg) brightness(88%) contrast(94%) saturate(65%);
+}
+
+[data-theme="glare"] .fg-map-dark .leaflet-tile-pane {
+  filter: contrast(112%) saturate(90%);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: var(--panel-border-width) solid var(--border-strong);
+  border-radius: 6px !important;
+  box-shadow: var(--shadow-panel) !important;
+}
+
+.leaflet-popup-close-button {
+  color: var(--text-secondary) !important;
+}
+
+.fg-leaflet-pin {
+  background: transparent;
+  border: none;
+}
+
+.fg-pin-mode-wrapper .leaflet-container,
+.fg-pin-mode-wrapper .leaflet-grab {
+  cursor: crosshair !important;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
