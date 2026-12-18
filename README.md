@@ -17,7 +17,7 @@ Existing tools split these needs across disconnected weather apps, static PDF ad
 ## Live Demo & Visual Walkthrough
 
 - **Live Production App:** [https://frostguard.pages.dev](https://frostguard.pages.dev) (deployed permanently on Cloudflare Pages — no login or API keys required)
-- **Demo Video:** *Coming soon — recording live walkthrough*
+- **Demo Video (3m57s Walkthrough):** [Watch on YouTube — FrostGuard Winter Emergency Services Demo](https://youtu.be/MFlJq1i_cvk) (`https://www.youtube.com/watch?v=MFlJq1i_cvk`)
 
 ### Screenshots
 
